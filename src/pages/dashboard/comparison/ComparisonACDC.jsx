@@ -16,9 +16,18 @@ import {
     RiRefreshLine,
     RiSaveLine,
     RiSearchLine,
+    RiSunLine,
 } from "react-icons/ri";
 
 import comparisonBillService from "../../../services/comparisonBillService";
+import {
+    buildLatePaymentSurchargeReason,
+    buildSeasonalSolarReasons,
+    detectBatterySystem,
+    isSeasonalSolarMonth,
+    parseBillMonthNumber,
+    resolvePreviousBillPaymentStatus,
+} from "../../../utils/billReportAnalysis";
 
 import "./ComparisonACDC.css";
 
@@ -380,6 +389,16 @@ function ComparisonACDC() {
             language === "ur"
                 ? "ریفریش"
                 : "Refresh",
+
+        solarInstallation:
+            language === "ur"
+                ? "سولر تنصیب"
+                : "Solar Installation",
+
+        solarInstallationSub:
+            language === "ur"
+                ? "نیا سولر سسٹم تخمینہ"
+                : "Estimate new solar setup",
 
         history:
             language === "ur"
@@ -854,9 +873,61 @@ function ComparisonACDC() {
         if (peak !== null && peak > 0) reasons.push(`بل میں پیک ٹائم کے ${formatNumber(peak)} یونٹس درج ہیں۔`);
         if (taxAmount !== null && taxAmount > 0) reasons.push(`بل میں ${formatNumber(taxAmount)} روپے ٹیکس درج ہے۔`);
         if (fpaAmount !== null && fpaAmount > 0) reasons.push(`فیول پرائس ایڈجسٹمنٹ (FPA) ${formatNumber(fpaAmount)} روپے ہے۔`);
+
+        // Update 1.2: Independent Late Payment Surcharge reason based strictly on previous bill payment status.
+        const previousPaymentStatus = resolvePreviousBillPaymentStatus(bill, ocr);
+        const latePaymentSurchargeAmount = reportNumber(
+            bill?.late_payment_surcharge ??
+            deepReportValue(ocr, ["late_payment_surcharge", "lps", "lp_surcharge", "late_fee"])
+        );
+        const latePaymentReason = buildLatePaymentSurchargeReason({
+            paymentStatus: previousPaymentStatus,
+            latePaymentSurchargeAmount,
+            formatNumber,
+        });
+        if (latePaymentReason) {
+            reasons.push(latePaymentReason.ur);
+        }
+
+        // Update 2: Seasonal Solar Analysis strictly for November–March bills ([11, 12, 1, 2, 3]).
+        const billMonthNum = parseBillMonthNumber(bill, ocr);
+        const showSeasonalReasons = isSeasonalSolarMonth(billMonthNum);
+        const hasBatterySystem = detectBatterySystem(bill, ocr);
+        const seasonalReasons = buildSeasonalSolarReasons({
+            billMonth: billMonthNum,
+            hasBatterySystem,
+            peakUnits: peak,
+            formatNumber,
+        });
+        seasonalReasons.forEach((item) => {
+            reasons.push(`${item.titleUr}: ${item.ur}`);
+        });
+
         const homeData = bill?.home_analysis_data || bill?.home_analysis || null;
         const homeResult = bill?.home_analysis_result || null;
-        return { ocr, consumer, monthRaw, due, provider, area, amount, rows, amountRows, chargeRows, chargeItems: charges, reasons, previousAmount, monthDifference, systemCapacity, homeData, homeResult, history };
+        return {
+            ocr,
+            consumer,
+            monthRaw,
+            due,
+            provider,
+            area,
+            amount,
+            rows,
+            amountRows,
+            chargeRows,
+            chargeItems: charges,
+            reasons,
+            previousPaymentStatus,
+            showSeasonalReasons,
+            hasBatterySystem,
+            previousAmount,
+            monthDifference,
+            systemCapacity,
+            homeData,
+            homeResult,
+            history,
+        };
     };
 
     const billMonthLabel = (bill, ocr) => {
@@ -2489,6 +2560,10 @@ const printBillReport = (bill) => {
                                 "units_consumed",
                                 "Units Consumed",
                             ],
+                            [
+                                "late_payment_surcharge",
+                                "Late Payment Surcharge (PKR)",
+                            ],
                         ].map(
                             ([name, label]) => (
 
@@ -2518,6 +2593,46 @@ const printBillReport = (bill) => {
 
                             )
                         )}
+
+                        <label className="comparison-edit-field">
+                            <span>Previous Bill Payment Status</span>
+                            <select
+                                name="previous_bill_payment_status"
+                                value={editForm?.previous_bill_payment_status || "unknown"}
+                                onChange={handleEditChange}
+                            >
+                                <option value="unknown">Unknown</option>
+                                <option value="paid">Paid</option>
+                                <option value="unpaid">Unpaid</option>
+                            </select>
+                        </label>
+
+                        <label className="comparison-edit-field">
+                            <span>Battery System Installed?</span>
+                            <select
+                                name="has_battery_system"
+                                value={
+                                    editForm?.has_battery_system === true
+                                        ? "true"
+                                        : editForm?.has_battery_system === false
+                                            ? "false"
+                                            : ""
+                                }
+                                onChange={(e) =>
+                                    setEditForm((prev) => ({
+                                        ...prev,
+                                        has_battery_system:
+                                            e.target.value === ""
+                                                ? null
+                                                : e.target.value === "true",
+                                    }))
+                                }
+                            >
+                                <option value="">Unknown / Auto-detect</option>
+                                <option value="true">Yes</option>
+                                <option value="false">No</option>
+                            </select>
+                        </label>
 
                     </div>
 
@@ -3204,6 +3319,31 @@ const renderSavedHomeAnalysis = (bill) => {
 
                         <span>
                             Reload saved records
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    className="comparison-top-card"
+                    onClick={() =>
+                        navigate("/comparison-ac-dc/solar-installation")
+                    }
+                >
+
+                    <RiSunLine />
+
+                    <div>
+
+                        <strong>
+                            {t.solarInstallation}
+                        </strong>
+
+                        <span>
+                            {t.solarInstallationSub}
                         </span>
 
                     </div>

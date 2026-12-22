@@ -1,0 +1,858 @@
+.solar-install-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 28px 32px 60px;
+    background: #f5f7fb;
+    color: #102d53;
+    box-sizing: border-box;
+}
+
+.solar-install-page *,
+.solar-install-page *::before,
+.solar-install-page *::after {
+    box-sizing: border-box;
+}
+
+/* Header */
+.solar-install-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.si-back-btn {
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid #d7e0ec;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #18395f;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.si-back-btn:hover {
+    border-color: #b90000;
+    color: #b90000;
+}
+
+.si-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.si-title-icon {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    border-radius: 13px;
+    background: #c40000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 10px 22px rgba(196, 0, 0, 0.18);
+}
+
+.si-title-wrap h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    color: #102d53;
+}
+
+.si-title-wrap p {
+    margin: 4px 0 0;
+    color: #70819a;
+    font-size: 13px;
+}
+
+.si-lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.si-lang-toggle button {
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    color: #75849a;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.si-lang-toggle button.active {
+    color: #b90000;
+    font-weight: 800;
+}
+
+/* Tabs */
+.si-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.si-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #18395f;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.si-tabs button.active {
+    background: #102d53;
+    border-color: #102d53;
+    color: #fff;
+}
+
+/* Alerts */
+.si-alert {
+    min-height: 44px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+.si-alert.error {
+    background: #fff1f1;
+    border: 1px solid #ffc5c5;
+    color: #bf0000;
+}
+
+.si-alert.success {
+    background: #effcf3;
+    border: 1px solid #bde9ca;
+    color: #187a36;
+}
+
+/* Stepper */
+.si-stepper {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.si-step {
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    background: #fff;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #60748a;
+    transition: 0.2s ease;
+}
+
+.si-step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.si-step-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.si-step.active {
+    border-color: #c40000;
+    color: #c40000;
+    box-shadow: 0 6px 18px rgba(196, 0, 0, 0.08);
+}
+
+.si-step.active .si-step-num {
+    background: #c40000;
+    color: #fff;
+}
+
+.si-step.done {
+    border-color: #187a36;
+    color: #187a36;
+}
+
+.si-step.done .si-step-num {
+    background: #187a36;
+    color: #fff;
+}
+
+/* Main Card */
+.si-card {
+    background: #fff;
+    border: 1px solid #dce4ef;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 26px rgba(25, 48, 79, 0.045);
+}
+
+.si-step-content h2,
+.si-card h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #102d53;
+}
+
+.si-helper {
+    margin: 0 0 18px;
+    color: #65788d;
+    font-size: 13px;
+}
+
+.si-subheading {
+    margin: 22px 0 10px;
+    font-size: 16px;
+    color: #102d53;
+}
+
+.si-section-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.si-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.si-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.si-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.si-field span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #18395f;
+}
+
+.si-field input,
+.si-field select,
+.si-field textarea {
+    padding: 10px 12px;
+    border: 1px solid #cfd9e6;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #102d53;
+    background: #fff;
+}
+
+.si-field input:focus,
+.si-field select:focus,
+.si-field textarea:focus {
+    outline: none;
+    border-color: #c40000;
+}
+
+/* Radio Cards */
+.si-radio-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.si-radio-cards button {
+    border: 1px solid #d5dee7;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+    color: #102d53;
+}
+
+.si-radio-cards button svg {
+    font-size: 28px;
+    color: #60748a;
+    flex: 0 0 auto;
+}
+
+.si-radio-cards button strong {
+    display: block;
+    font-size: 15px;
+}
+
+.si-radio-cards button span {
+    display: block;
+    font-size: 12px;
+    color: #65788d;
+    margin-top: 3px;
+}
+
+.si-radio-cards button.active {
+    border-color: #c40000;
+    background: #fff8f8;
+}
+
+.si-radio-cards button.active svg {
+    color: #c40000;
+}
+
+/* Tables */
+.si-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dce4ef;
+    border-radius: 11px;
+}
+
+.si-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.si-table th,
+.si-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e7edf4;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.si-table th {
+    background: #f3f7fa;
+    color: #102d53;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.si-table td.num,
+.si-table th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.si-table td.center {
+    text-align: center;
+}
+
+.si-table input[type="text"],
+.si-table input[type="number"],
+.si-table select {
+    padding: 7px 8px;
+    border: 1px solid #cfd9e6;
+    border-radius: 7px;
+    font-size: 13px;
+    width: 100%;
+}
+
+.si-table .num-input {
+    min-width: 72px;
+}
+
+.si-total-row td {
+    background: #fff5f5;
+    font-weight: 800;
+    color: #102d53;
+    border-top: 2px solid #c40000;
+}
+
+/* Metrics & KPI Cards */
+.si-metrics-row,
+.si-summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.si-metric,
+.si-kpi {
+    border: 1px solid #dce4ef;
+    border-radius: 11px;
+    padding: 14px;
+    background: #f8fafd;
+}
+
+.si-kpi.accent {
+    border-color: #c40000;
+    background: #fff7f7;
+}
+
+.si-metric span,
+.si-kpi span {
+    display: block;
+    font-size: 12px;
+    color: #65788d;
+    margin-bottom: 5px;
+}
+
+.si-metric strong,
+.si-kpi strong {
+    display: block;
+    font-size: 18px;
+    color: #102d53;
+}
+
+.si-kpi small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #53677e;
+}
+
+.si-assumptions-box {
+    margin-top: 18px;
+    border: 1px solid #d5dee7;
+    border-radius: 11px;
+    padding: 16px;
+    background: #f8fbfd;
+}
+
+.si-assumptions-box h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.si-assumptions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.si-assumptions-grid span {
+    display: block;
+    font-size: 11px;
+    color: #65788d;
+}
+
+.si-assumptions-grid strong {
+    font-size: 13px;
+    color: #102d53;
+}
+
+.si-info-box {
+    grid-column: 1 / -1;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f3f7fa;
+    border: 1px solid #d4dee8;
+    font-size: 13px;
+}
+
+.si-warning-banner {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    background: #fff8e6;
+    border: 1px solid #e6a23c;
+    color: #7c5200;
+    font-size: 13px;
+}
+
+.si-warning-banner ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.si-disclaimer {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-top: 1px solid #e1e8ef;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #53677e;
+}
+
+/* Buttons */
+.si-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+.si-btn.primary {
+    background: #c40000;
+    color: #fff;
+}
+
+.si-btn.primary:hover:not(:disabled) {
+    background: #a50000;
+}
+
+.si-btn.secondary {
+    background: #fff;
+    border-color: #cfd9e6;
+    color: #18395f;
+}
+
+.si-btn.secondary:hover:not(:disabled) {
+    border-color: #102d53;
+}
+
+.si-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.si-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    border: 1px solid #dce4ef;
+    background: #fff;
+    color: #18395f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.si-icon-btn.danger {
+    color: #c40000;
+}
+
+.si-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.si-actions,
+.si-summary-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.si-step-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e6edf4;
+    gap: 10px;
+}
+
+.si-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.si-badge.complete {
+    background: #e9f9ee;
+    color: #187a36;
+}
+
+.si-badge.incomplete {
+    background: #fff4e0;
+    color: #9c6500;
+}
+
+.si-divider {
+    border: 0;
+    border-top: 1px solid #e6edf4;
+    margin: 26px 0;
+}
+
+.si-catalog-checks {
+    display: flex;
+    gap: 18px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.si-loading,
+.si-empty {
+    padding: 28px;
+    text-align: center;
+    color: #65788d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.si-muted {
+    font-size: 11px;
+    color: #65788d;
+}
+
+.si-reasoning-box {
+    margin-top: 14px;
+    border: 1px solid #d5dee7;
+    border-left: 4px solid #102d53;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #f8fbfd;
+    font-size: 13px;
+}
+
+.si-reasoning-box h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #102d53;
+}
+
+.si-reasoning-box p {
+    margin: 4px 0;
+    color: #253b53;
+}
+
+.si-reasoning-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #53677e;
+}
+
+.si-compat-line {
+    margin-top: 8px !important;
+    font-weight: 600;
+}
+
+.si-compat-line.compatible {
+    color: #187a36 !important;
+}
+
+.si-compat-line.compatible_unpriced,
+.si-compat-line.no_matching_model {
+    color: #9c6500 !important;
+}
+
+.si-equip-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.si-equip-card {
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    padding: 16px;
+    background: #f9fbfd;
+}
+
+.si-equip-card.missing {
+    border-color: #e6a23c;
+    background: #fffcf3;
+}
+
+.si-equip-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #102d53;
+}
+
+.si-equip-card-head strong {
+    flex: 1;
+    font-size: 15px;
+}
+
+.si-equip-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.si-equip-specs span {
+    display: block;
+    font-size: 11px;
+    color: #65788d;
+}
+
+.si-equip-specs strong {
+    font-size: 13px;
+    color: #102d53;
+}
+
+.si-missing-card-body {
+    font-size: 13px;
+    color: #7c5200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 6px 0 8px;
+}
+
+.si-missing-card-body p {
+    margin: 0;
+}
+
+.si-equip-reason {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid #e3eaf2;
+    font-size: 12px;
+    color: #53677e;
+}
+
+.si-subtotal-row td {
+    background: #f8fafc;
+    color: #53677e;
+    font-size: 12px;
+}
+
+.si-filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.si-filter-pills button {
+    border: 1px solid #cfd9e6;
+    background: #fff;
+    color: #18395f;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.si-editing-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    border: 1px solid #bcd4ee;
+    border-left: 4px solid #102d53;
+    border-radius: 10px;
+    background: #eef5fc;
+    color: #102d53;
+    font-size: 13px;
+}
+
+.si-editing-banner span {
+    color: #46607d;
+}
+
+.si-filter-pills button.active {
+    background: #102d53;
+    border-color: #102d53;
+    color: #fff;
+}
+
+@keyframes siSpin {
+    to { transform: rotate(360deg); }
+}
+
+.si-spin {
+    animation: siSpin 0.9s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .si-stepper {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .si-metrics-row,
+    .si-summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .si-grid-3,
+    .si-assumptions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .solar-install-page {
+        padding: 18px 14px 40px;
+    }
+    .solar-install-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .si-grid-2,
+    .si-grid-3,
+    .si-radio-cards,
+    .si-metrics-row,
+    .si-summary-cards,
+    .si-assumptions-grid {
+        grid-template-columns: 1fr;
+    }
+    .si-stepper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media print {
+    .no-print,
+    .solar-install-header,
+    .si-tabs,
+    .si-stepper {
+        display: none !important;
+    }
+    .solar-install-page {
+        background: #fff;
+        padding: 0;
+    }
+    .si-card {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+    }
+}

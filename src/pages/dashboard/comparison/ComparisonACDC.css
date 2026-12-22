@@ -113,9 +113,15 @@
 
 .comparison-top-actions {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
     margin-bottom: 21px;
+}
+
+@media (max-width: 1100px) {
+    .comparison-top-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .comparison-top-card {
@@ -160,6 +166,10 @@
 
 .comparison-top-card:nth-child(3) > svg {
     color: #4e5f77;
+}
+
+.comparison-top-card:nth-child(4) > svg {
+    color: #d97706;
 }
 
 .comparison-top-card div {

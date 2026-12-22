@@ -19,6 +19,7 @@ import BillManagement from "../pages/dashboard/wapda-bill/WapdaBillManagement";
 import Reports from "../pages/dashboard/reports/Reports";
 import ComparisonACDC from "../pages/dashboard/comparison/ComparisonACDC";
 import SavingsAnalysis from "../pages/dashboard/comparison/SavingsAnalysis";
+import SolarInstallation from "../pages/dashboard/comparison/SolarInstallation";
 
 import Charts from "../pages/dashboard/charts/Charts";
 
@@ -111,6 +112,16 @@ function AppRoutes() {
                 <Route
                     path="/comparison-ac-dc/savings-analysis"
                     element={<SavingsAnalysis />}
+                />
+
+                <Route
+                    path="/comparison-ac-dc/solar-installation"
+                    element={<SolarInstallation />}
+                />
+
+                <Route
+                    path="/solar-installation"
+                    element={<SolarInstallation />}
                 />
 
                 <Route
